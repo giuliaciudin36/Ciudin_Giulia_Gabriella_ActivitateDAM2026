@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".WeatherActivity">
+
+    <EditText
+        android:id="@+id/etOras"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/oras" />
+
+    <Spinner
+        android:id="@+id/spZile"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/lista_zile" />
+
+    <Button
+        android:id="@+id/btnCauta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/cauta" />
+
+    <TextView
+        android:id="@+id/tvRezultat"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="16dp"
+        android:textSize="16sp" />
+
+</LinearLayout>

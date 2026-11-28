@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Seminar9 - Weather API</string>
+    <string name="vezi_vremea">Vezi vremea</string>
+    <string name="cauta">Cauta</string>
+    <string name="oras">Oras</string>
+    <string name="mesaj_meniu">Alege Vezi vremea din meniul de sus</string>
+
+    <string-array name="lista_zile">
+        <item>1 zi</item>
+        <item>5 zile</item>
+    </string-array>
+</resources>

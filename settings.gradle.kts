@@ -26,3 +26,4 @@ rootProject.name = "Sem2"
 include(":app")
 include(":seminar4")
 include(":exercitiusem4")
+include(":seminar9-weatherapi")
