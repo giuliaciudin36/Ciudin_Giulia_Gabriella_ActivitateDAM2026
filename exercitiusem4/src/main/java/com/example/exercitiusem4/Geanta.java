@@ -3,9 +3,17 @@ package com.example.exercitiusem4;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import java.io.Serializable;
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
+@Entity(tableName = "Geanta")
 public class Geanta implements Parcelable {
+
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+    @ColumnInfo(name = "brand")
     private String brand; //edittext
     private boolean esteNoua; //switch
     private boolean areGarantie; //checkbox
@@ -13,7 +21,7 @@ public class Geanta implements Parcelable {
     private String material; //spinner
     private float rating; //ratingbar
 
-    public Geanta(String brand, boolean esteNoua, boolean areGarantie, String marime, String material, float rating) {
+    public Geanta( String brand, boolean esteNoua, boolean areGarantie, String marime, String material, float rating) {
         this.brand = brand;
         this.esteNoua = esteNoua;
         this.areGarantie = areGarantie;
@@ -29,6 +37,7 @@ public class Geanta implements Parcelable {
         marime = in.readString();
         material = in.readString();
         rating = in.readFloat();
+        id = in.readInt();
     }
 
     @Override
@@ -39,6 +48,7 @@ public class Geanta implements Parcelable {
         dest.writeString(marime);
         dest.writeString(material);
         dest.writeFloat(rating);
+        dest.writeInt(id);
     }
 
     @Override
@@ -61,7 +71,8 @@ public class Geanta implements Parcelable {
     @Override
     public String toString() {
         return "Geanta{" +
-                "brand='" + brand + '\'' +
+                "id=" + id +
+                ", brand='" + brand + '\'' +
                 ", esteNoua=" + esteNoua +
                 ", areGarantie=" + areGarantie +
                 ", marime='" + marime + '\'' +
@@ -118,5 +129,11 @@ public class Geanta implements Parcelable {
         this.rating = rating;
     }
 
+    public int getId() {
+        return id;
+    }
 
+    public void setId(int id) {
+        this.id = id;
+    }
 }

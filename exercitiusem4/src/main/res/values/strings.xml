@@ -11,6 +11,8 @@
     <string name="mare">Mare</string>
     <string name="deschide_lista_genti">Deschide Lista Genti</string>
     <string name="deschide_listview_cu_imagini">Deschide ListView cu imagini</string>
+    <string name="caut">Caută</string>
+    <string name="caut_dup_brand">Caută după brand</string>
     <string-array name="material">
         <item> Piele naturala </item>
         <item> Piele artificiala </item>

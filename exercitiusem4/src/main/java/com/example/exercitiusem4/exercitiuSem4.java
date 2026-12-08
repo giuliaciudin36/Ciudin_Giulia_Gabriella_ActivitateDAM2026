@@ -11,6 +11,9 @@ import android.widget.Spinner;
 import android.widget.Switch;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
+
+import java.util.List;
 
 public class exercitiuSem4 extends AppCompatActivity {
     private EditText etBrand;
@@ -22,11 +25,15 @@ public class exercitiuSem4 extends AppCompatActivity {
     private RatingBar ratingBar;
 
     private Geanta geantaEdit = null;
+    private static GeantaDatabase database;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.cerinta5cuai_exercitiu_sem4);
+
+        database = Room.databaseBuilder(this, GeantaDatabase.class, "GeantaDatabase").
+                allowMainThreadQueries().build();
 
         etBrand = findViewById(R.id.brand);
         swNoua = findViewById(R.id.este_noua);
@@ -89,9 +96,12 @@ public class exercitiuSem4 extends AppCompatActivity {
             geantaEdit.setRating(numarStele);
 
             intentReturnare.putExtra("GEANTA_MEA", geantaEdit);
+            database.geantaDAO().update(geantaEdit);
+
         } else {
-            Geanta geantaNoua = new Geanta(brandIntrodus, esteGeantaNoua, areGarantieBifata, marimeAleasa, materialAles, numarStele);
+            Geanta geantaNoua = new Geanta( brandIntrodus, esteGeantaNoua, areGarantieBifata, marimeAleasa, materialAles, numarStele);
             intentReturnare.putExtra("GEANTA_MEA", geantaNoua);
+            database.geantaDAO().insertGeanta(geantaNoua);
         }
 
         setResult(RESULT_OK, intentReturnare);
